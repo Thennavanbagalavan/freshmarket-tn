@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: freshmarket-tn
+    runtime: python
+    buildCommand: ""
+    startCommand: HOST=0.0.0.0 python server.py
+    envVars:
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DATA_GOV_API_KEY
+        sync: false
+      - key: SYNC_INTERVAL_SECONDS
+        value: "3600"
